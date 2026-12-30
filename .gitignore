@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.zpk
+*.zab
+*.log
+.DS_Store
+# Binary assets of the reference app are obtained/regenerated locally
+# (see examples/zepp-os-bip-max/README.md) and are not committed.
+examples/zepp-os-bip-max/assets/
