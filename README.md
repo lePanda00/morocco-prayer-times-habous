@@ -3,7 +3,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-blue)
-![Tests: 50 passing](https://img.shields.io/badge/tests-50%20passing-brightgreen)
+![Tests: 59 passing](https://img.shields.io/badge/tests-59%20passing-brightgreen)
 
 Offline prayer-time calculation for Morocco using the **Habous method**
 (Moroccan Ministry of Habous and Islamic Affairs), as a zero-dependency
@@ -50,6 +50,8 @@ npm install github:lePanda00/morocco-prayer-times-habous
 ```
 
 Requires Node ≥ 18, or any modern browser / JS runtime with ES modules.
+TypeScript type definitions are included (`src/index.d.ts`, plus
+`./cities` and `./prayer` subpath types) with no extra dependency.
 
 ## Usage
 
@@ -79,6 +81,28 @@ Maghrib   18:34
 Isha      19:54
 Cities available: 86
 ```
+
+### Command line
+
+```bash
+npx morocco-prayer-times-habous Casablanca 2026-12-29
+npx morocco-prayer-times-habous --cities
+npx morocco-prayer-times-habous --date 2026-12-29 --json Agadir
+```
+
+City names are accent-insensitive (`fes` matches Fès); the date defaults
+to today and the city to Casablanca. From a checkout, the same CLI runs
+as `node bin/morocco-prayer-times.mjs --help`.
+
+### Live demo
+
+`docs/index.html` is a self-contained demo page (no CDN) that imports the
+real library from `../src/index.js`. To publish it with GitHub Pages,
+enable Pages for branch `main`, folder `/` (repository root) in
+Settings → Pages; the demo is then served at
+`https://lePanda00.github.io/morocco-prayer-times-habous/docs/`.
+Until Pages is enabled, opening the file through any static server from
+the repository root works the same way.
 
 ### API
 
@@ -131,6 +155,9 @@ are not shipped; its README explains how to obtain or regenerate them.
 
 ## Limitations — please read
 
+Method, margins and discrepancy reporting are documented in
+[docs/ACCURACY.md](docs/ACCURACY.md).
+
 - **Accuracy ≈ 1–2 minutes** versus the official mosque timetable.
   City-centre coordinates, rounding and local mosque practice all play
   a role. Always confirm with your local mosque; the `adjustMinutes`
@@ -145,18 +172,20 @@ are not shipped; its README explains how to obtain or regenerate them.
 ## Development
 
 ```bash
-npm test          # 50 tests (library + reference-app source checks)
+npm test          # 59 tests (library + reference-app source checks)
 npm run example   # run the usage example above
 npm run check:app # syntax-check the Zepp OS reference app
 ```
 
 ## Roadmap
 
+Tracked as GitHub issues:
+
 - Publish on npm once the API has been exercised by external users.
-- TypeScript type definitions.
-- Optional comparison dataset against official Habous timetables
+- Sourced comparison dataset against official Habous timetables
   (contributions welcome, with sources).
-- More cities and Arabic city names.
+- More cities, and Arabic names for the existing 86 cities.
+- PWA / mosque-display example built on the library.
 - Zepp OS app: additional Amazfit models, Qibla direction.
 
 ## Contributing
