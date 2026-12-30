@@ -1,0 +1,1 @@
+{"author":"Mehdi NOIRA","description":"Reference Zepp OS app (Amazfit Bip Max): offline Habous prayer times, adhan, notifications, 86 Moroccan cities.","devDependencies":{"@zeppos/zeus-cli":"^1.10.3"},"license":"MIT","name":"priere-maroc-bip-max","private":true,"scripts":{"build":"zeus build"},"version":"2.3.1"}
