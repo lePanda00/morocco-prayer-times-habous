@@ -1,0 +1,41 @@
+{
+  "author": "Mehdi NOIRA",
+  "description": "Offline prayer times for Morocco (Habous method): zero-dependency JavaScript library with 86 cities, plus a Zepp OS watch app reference implementation.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./cities": "./src/cities.js",
+    "./prayer": "./src/prayer.js"
+  },
+  "files": [
+    "src",
+    "examples/basic",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "morocco",
+    "prayer-times",
+    "habous",
+    "islamic",
+    "adhan",
+    "hijri",
+    "zepp-os",
+    "amazfit",
+    "offline"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "name": "morocco-prayer-times-habous",
+  "scripts": {
+    "check:app": "for f in examples/zepp-os-bip-max/app.js examples/zepp-os-bip-max/page/*.js examples/zepp-os-bip-max/utils/*.js examples/zepp-os-bip-max/app-service/*.js; do node --check \"$f\" || exit 1; done && node -e \"JSON.parse(require('fs').readFileSync('examples/zepp-os-bip-max/app.json','utf8'))\"",
+    "example": "node examples/basic/basic.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "1.0.0"
+}
