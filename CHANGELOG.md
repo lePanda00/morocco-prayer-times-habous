@@ -4,6 +4,21 @@ All notable changes to this project are documented here.
 The library follows semantic versioning from 1.0.0; the reference
 watch app keeps its own version line (2.3.1 at extraction time).
 
+## [1.1.0] — 2026-12-30 (library)
+
+- TypeScript type definitions for the main entry point and the
+  `./cities` / `./prayer` subpaths, wired through `types` and
+  `exports` conditions in `package.json` (still zero dependencies).
+- Command-line interface (`bin/morocco-prayer-times.mjs`):
+  `morocco-prayer-times [city] [YYYY-MM-DD]`, `--cities`, `--json`,
+  `--help`, accent-insensitive city names.
+- Self-contained live demo page (`docs/index.html`, no CDN) importing
+  the real library, ready for GitHub Pages from the repository root.
+- Accuracy documentation (`docs/ACCURACY.md`): method, margins,
+  limits, and how to report a discrepancy with an official source.
+- 59 automated tests (9 new: CLI behaviour, declaration coverage,
+  packaging wiring); CI on Node 18, 20 and 22.
+
 ## [1.0.0] — 2026-12-30 (library)
 
 First public release of the library, extracted from the Prière Maroc
